@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Echo App Mockup</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(145deg, #0a0f0a 0%, #111e11 50%, #1a2e1a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .scene {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 72px;
+    }
+
+    /* Branding */
+    .branding {
+      color: white;
+      max-width: 320px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .logo-icon {
+      width: 46px;
+      height: 46px;
+      background: #C7FF3D;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .logo-text {
+      font-size: 26px;
+      font-weight: 800;
+      color: white;
+      letter-spacing: -0.5px;
+    }
+
+    .branding h1 {
+      font-size: 48px;
+      font-weight: 800;
+      line-height: 1.0;
+      color: white;
+      margin-bottom: 16px;
+      letter-spacing: -1px;
+    }
+
+    .branding h1 span { color: #C7FF3D; }
+
+    .branding p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.65;
+      margin-bottom: 36px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      background: rgba(199,255,61,0.10);
+      border: 1px solid rgba(199,255,61,0.22);
+      color: #C7FF3D;
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+    }
+
+    /* ── iPhone 15 Pro frame ── */
+    .phone-wrapper {
+      position: relative;
+    }
+
+    /* Outer titanium rim */
+    .phone {
+      position: relative;
+      width: 310px;
+      height: 670px;
+      background: linear-gradient(160deg, #2c2c2e 0%, #1c1c1e 100%);
+      border-radius: 54px;
+      padding: 12px;
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.18),
+        0 0 0 2px rgba(0,0,0,0.9),
+        0 50px 100px rgba(0,0,0,0.7),
+        0 20px 40px rgba(0,0,0,0.5),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    /* Left buttons: silent + volume */
+    .btn-left {
+      position: absolute;
+      left: -3px;
+      top: 110px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .btn-left span {
+      display: block;
+      width: 3px;
+      border-radius: 2px 0 0 2px;
+      background: linear-gradient(180deg, #3a3a3c, #2a2a2c);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+    .btn-left span:first-child { height: 32px; top: -50px; position: relative; }
+    .btn-left span:nth-child(2) { height: 60px; }
+    .btn-left span:nth-child(3) { height: 60px; }
+
+    /* Right button: power */
+    .btn-right {
+      position: absolute;
+      right: -3px;
+      top: 160px;
+      width: 3px;
+      height: 80px;
+      background: linear-gradient(180deg, #3a3a3c, #2a2a2c);
+      border-radius: 0 2px 2px 0;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+
+    /* Inner screen bezel */
+    .screen-bezel {
+      width: 100%;
+      height: 100%;
+      background: #000;
+      border-radius: 44px;
+      padding: 2px;
+      overflow: hidden;
+    }
+
+    /* Screen */
+    .screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 42px;
+      overflow: hidden;
+      position: relative;
+      background: #F4F8FA;
+    }
+
+    /* Dynamic island */
+    .dynamic-island {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 88px;
+      height: 26px;
+      background: #000;
+      border-radius: 20px;
+      z-index: 20;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.05);
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* Lime glow under phone */
+    .glow-bottom {
+      position: absolute;
+      bottom: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 220px;
+      height: 60px;
+      background: radial-gradient(ellipse, rgba(199,255,61,0.35) 0%, transparent 70%);
+      filter: blur(20px);
+      pointer-events: none;
+      animation: breathe 3s ease-in-out infinite;
+    }
+
+    /* Subtle rim glow */
+    .glow-rim {
+      position: absolute;
+      inset: -1px;
+      border-radius: 55px;
+      background: transparent;
+      box-shadow: 0 0 40px rgba(199,255,61,0.08);
+      pointer-events: none;
+      animation: breathe 3s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+
+    /* Floating particles */
+    .particle {
+      position: fixed;
+      background: #C7FF3D;
+      border-radius: 50%;
+      opacity: 0;
+      animation: rise linear infinite;
+    }
+
+    @keyframes rise {
+      0%   { transform: translateY(100vh); opacity: 0; }
+      10%  { opacity: 0.35; }
+      90%  { opacity: 0.35; }
+      100% { transform: translateY(-120px); opacity: 0; }
+    }
+
+    /* Subtle grid overlay on bg */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(199,255,61,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(199,255,61,0.02) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+<script>
+  for (let i = 0; i < 20; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = 1 + Math.random() * 2.5;
+    p.style.cssText = `
+      left: ${Math.random() * 100}vw;
+      width: ${size}px;
+      height: ${size}px;
+      animation-duration: ${8 + Math.random() * 12}s;
+      animation-delay: ${Math.random() * 12}s;
+    `;
+    document.body.appendChild(p);
+  }
+</script>
+
+<div class="scene">
+
+  <!-- Branding -->
+  <div class="branding">
+    <div class="logo">
+      <div class="logo-icon">🌿</div>
+      <span class="logo-text">Echo</span>
+    </div>
+    <h1>Every action<br><span>echoes.</span></h1>
+    <p>Personalized sustainability nudges, tuned to who you are and where you are in the park.</p>
+    <div class="tags">
+      <span class="tag">PERSONALIZED</span>
+      <span class="tag">GAMIFIED</span>
+      <span class="tag">REAL-TIME NUDGES</span>
+      <span class="tag">ZERO FRICTION</span>
+    </div>
+  </div>
+
+  <!-- Phone -->
+  <div class="phone-wrapper">
+    <div class="glow-rim"></div>
+    <div class="phone">
+      <!-- Physical buttons -->
+      <div class="btn-left">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="btn-right"></div>
+
+      <div class="screen-bezel">
+        <div class="screen">
+          <iframe src="https://echo-app.surge.sh" title="Echo App"></iframe>
+        </div>
+      </div>
+    </div>
+    <div class="glow-bottom"></div>
+  </div>
+
+</div>
+</body>
+</html>
